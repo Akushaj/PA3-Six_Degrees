@@ -85,7 +85,58 @@ Network::~Network() {
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    return false;
+    std::ifstream in(fileName);
+    if (!in.is_open()) {
+        std::cout << "Error: could not open file " << fileName << std::endl;
+        return false;
+    }
+    std::string line;
+    while (nextLine(in, line)) {
+        std::string keyword, rest;
+        splitFirst(line, keyword, rest);
+        if (keyword == "PERSON") {
+            std::string name, bio;
+            splitFirst(rest, name, bio);
+            if (indexOf(name) != -1 ) {
+                std::cout << "Error: " << name << " is listed twice." << std::endl;
+                return false;
+            }
+            int v = graph_.numVertices();
+
+            if (v >= MAX_PEOPLE) {
+                return false;
+            }
+
+            people_[v] = new Person(name, bio);
+            index_[name] = v;
+            graph_.addVertex();
+        }
+        else if (keyword == "FRIENDS") {
+            std::string a, b;
+            splitFirst(rest, a, b);
+            if (indexOf(a) == -1 ) {
+                std::cout << "Error: " << a << " is not in the network." << std::endl;
+                return false;
+            }
+            if (indexOf(b) == -1 ) {
+                std::cout << "Error: " << b << " is not in the network." << std::endl;
+                return false;
+            }
+            int v1 = indexOf(a);
+            int v2 = indexOf(b);
+            if (v1 == v2 || graph_.hasEdge(v1, v2)) {
+                std::cout << "Error: bad friendship " << a << " " << b << "." << std::endl;
+                return false;
+            }
+            graph_.addEdge(v1, v2);
+        }
+        else {
+            std::cout << "Error: unknown line: " << line << std::endl;
+            return false;
+        }
+    }
+
+    return true;
 }
 
 // ===================== SEARCHING =====================

@@ -69,7 +69,22 @@ public:
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if ( a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_ || a == b){
+            return false;
+        }
+        if (hasEdge(a, b)) {
+            return false;
+        }
+        Node<int>* nodeA = new Node<int>(new int(b));
+        nodeA->next = adj_[a];
+        adj_[a] = nodeA;
+
+        Node<int>* nodeB = new Node<int>(new int(a));
+        nodeB->next = adj_[b];
+        adj_[b] = nodeB;
+        numEdges_++;
+
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?

@@ -19,10 +19,24 @@ private:
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
     Graph(int capacity) : adj_(nullptr), capacity_(capacity), numVertices_(0), numEdges_(0) {
+        adj_ = new Node<int>*[capacity_];
+        for (int i = 0; i <capacity_; i++) {
+            adj_[i] = nullptr;
+        }
     }
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        for (int i = 0 ; i < capacity_; i++) {
+            Node<int>* current = adj_[i];
+            while (current != nullptr) {
+                Node<int>* nextNode = current->next;
+                delete current->data;
+                delete current;
+                current = nextNode;
+            }
+        }
+        delete[] adj_;
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.

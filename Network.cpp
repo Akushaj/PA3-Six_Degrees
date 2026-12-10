@@ -62,6 +62,10 @@ Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
 // TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
 Network::~Network() {
+    for (int i = 0 ; i < MAX_PEOPLE; i++) {
+        delete people_[i];
+    }
+    delete [] people_;
 }
 
 // TODO 8: open the network file and build the network.

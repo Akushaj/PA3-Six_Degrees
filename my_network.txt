@@ -1,1 +1,31 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Sully Never without a cigar and a story
+PERSON Nathan Climbs everything and half of it breaks
+PERSON Elena Reporter who always gets the footage
+PERSON Chloe Treasure hunter with a sharp tongue
+PERSON Joel Gruff survivor who can play guitar
+PERSON Ellie Collects comics and bad puns
+PERSON Kratos Gruff dad with a heavy axe
+PERSON Atreus Reads every rune he finds
+PERSON Aloy Hunts giant machines with a bow
+PERSON Jin Samurai who stops to write haiku
+PERSON Freya Powerful witch with a long memory
+PERSON Mimir Talking head who knows everything
+PERSON Selene Astronaut stuck having the same day
+PERSON Ratchet Never leaves home without his wrench
+PERSON Sackboy Tiny knitted hero with big style
+
+FRIENDS Sully Nathan
+FRIENDS Nathan Elena
+FRIENDS Elena Chloe
+FRIENDS Chloe Joel
+FRIENDS Joel Ellie
+FRIENDS Kratos Atreus
+FRIENDS Kratos Aloy
+FRIENDS Atreus Jin
+FRIENDS Aloy Jin
+FRIENDS Kratos Freya
+FRIENDS Atreus Mimir
+FRIENDS Aloy Selene
+FRIENDS Jin Ratchet
+FRIENDS Jin Sackboy
+FRIENDS Freya Mimir

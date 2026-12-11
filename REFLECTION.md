@@ -1,0 +1,5 @@
+### 1. The [] trap. indexOf uses count and at. Say someone changed it to return index [name];.What would your program do when a user types a name that is not in the network? Be specific about what happens to index .
+== If i used index[name] typing a missing name like Dum would add Dum to index_ with the value of 0. The program would then treat Dum as index 0 / the first person instead of printing an error and index_.size() would grow by one. It would not even compile because indexOf is a const and to compile it we would have to remove const. 
+
+### 2. Two shortest paths. Kai and Nia have two different shortest paths in the sample network. Which one does your program print? Explain why, using what you know about addEdge and BFS.
+== I get Kai -> Luz -> Milo -> Nia. addEdge puts new neighbors at the front of the chain. Kai's friendship with Jade is added before the one with Luz, so Kai's chain is Luz, then Jade. BFS enqueues Luz first, so Luz reaches Milo first and becomes Milo's parent.

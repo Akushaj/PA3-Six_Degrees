@@ -185,9 +185,42 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //   - Otherwise print exactly two lines:
 //       Degrees of separation: <d>
 //       Path: <a> -> <name> -> ... -> <b>
-//   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    int v1 = indexOf(a);
+    int v2 = indexOf(b);
+    if (v1 == -1 ) {
+        std::cout << "Error: " << a << " is not in the network." << std::endl;
+        return;
+    }
+    if (v2 == -1 ) {
+        std::cout << "Error: " << b << " is not in the network." << std::endl;
+        return;
+    }
+    if (v1 == v2) {
+        std::cout <<"That is the same person." << std::endl;
+        return;
+    }
+    int n = graph_.numVertices();
+    int* parent = new int[n];
+    int* dist = new int[n];
+    bfs(v1, parent, dist);
+
+    if (dist[v2] == -1) {
+        std::cout << a << " and " << b <<  " are not connected." << std::endl;
+    }else {
+        std::cout << "Degrees of separation: " << dist[v2] << std::endl;
+        std::string path = b;
+        for (int v = parent[v2]; v != -1; v = parent[v]) {
+            path = people_[v]->getName() + " -> " + path;
+        }
+        std::cout << "Path: " << path << std::endl;
+    }
+    delete [] parent;
+    delete [] dist;
 }
+
+//   Hint: parent[] walks the path BACKWARD, from b to a.
+
 
 // TODO 11: suggest new friends for name: friends of friends who are not
 // already friends with name, and are not name.
